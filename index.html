@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>연결 중...</title>
+    <script>
+        // 이 리스트에 원하는 주소들을 마음껏 추가하세요.
+        const targetUrls = [https://search.naver.com/search.naver?where=nexearch&sm=top_hty&fbm=0&ie=utf8&query=%EC%86%94%EC%8A%A4%ED%86%A0%EC%96%B4+%EC%A2%85%ED%95%A9%EB%B9%84%ED%83%80%EB%AF%BC&ackey=9nsiocsw																									
+https://search.naver.com/search.naver?sm=tab_hty.top&where=nexearch&ssc=tab.nx.all&query=%EC%86%94%EC%8A%A4%ED%86%A0%EC%96%B4+%EC%A2%85%EA%B7%BC%EB%8B%B9%EB%B9%84%ED%83%80%EB%AF%BC&oquery=%EC%86%94%EC%8A%A4%ED%86%A0%EC%96%B4+%EC%A2%85%ED%95%A9%EB%B9%84%ED%83%80%EB%AF%BC&tqi=jS2HpwqX5mhsshVXrAo-154032&ackey=r37oqpjy																									
+https://search.naver.com/search.naver?sm=tab_hty.top&where=nexearch&ssc=tab.nx.all&query=%EC%A2%85%EA%B7%BC%EB%8B%B9%EB%B9%84%ED%83%80%EB%AF%BC&oquery=%EC%86%94%EC%8A%A4%ED%86%A0%EC%96%B4+%EC%A2%85%EA%B7%BC%EB%8B%B9%EB%B9%84%ED%83%80%EB%AF%BC&tqi=jS2HXsqX5mhsshVXWwN-318444&ackey=rs2zzttp																									
+          
+        ];
+
+        window.onload = function() {
+            // 무작위로 하나 선택
+            const randomUrl = targetUrls[Math.floor(Math.random() * targetUrls.length)];
+            
+            // 리다이렉트 실행 (뒤로가기 시 무한루프 방지를 위해 replace 사용)
+            window.location.replace(randomUrl);
+        };
+    </script>
+</head>
+<body>
+    <div style="text-align: center; margin-top: 50px; font-family: sans-serif;">
+        <p>잠시 후 이동합니다. 연결이 안 되면 아래 링크를 클릭하세요.</p>
+        <a id="fallback" href="#">[ 직접 이동하기 ]</a>
+    </div>
+    <script>
+        // 혹시 모를 오류를 대비해 수동 링크도 생성
+        document.getElementById('fallback').href = targetUrls[0];
+    </script>
+</body>
+</html>
